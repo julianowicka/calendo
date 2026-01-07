@@ -1,11 +1,13 @@
 import type { Request, RequestHandler, Response } from "express";
 
 import { userService } from "@/api/user/userService";
+import { prisma } from "@/lib/prisma";
 
 class UserController {
 	public getUsers: RequestHandler = async (_req: Request, res: Response) => {
-		const serviceResponse = await userService.findAll();
-		res.status(serviceResponse.statusCode).send(serviceResponse);
+		const allUsers = await userService.findAll()
+		console.log('All users:', JSON.stringify(allUsers, null, 2))
+		res.status(200).send(allUsers);
 	};
 
 	public getUser: RequestHandler = async (req: Request, res: Response) => {
