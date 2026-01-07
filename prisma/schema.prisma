@@ -1,0 +1,54 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model User {
+  id Int @id @default(autoincrement())
+  name String
+  appointments Appointment[]
+}
+
+model Company {
+  id Int @id @default(autoincrement())
+  name String
+}
+
+model Worker {
+  id Int @id @default(autoincrement())
+  name String
+  surname String
+}
+
+model Service {
+  id Int @id @default(autoincrement())
+  name String
+  durationMin Int
+}
+
+model Appointment {
+  id Int @id @default(autoincrement())
+  startAt DateTime
+  endAt DateTime
+  userId Int?
+  user User? @relation(fields: [userId], references: [id])
+
+}
+
+model WorkerSchedule {
+  id Int @id @default(autoincrement())
+  weekDay Int
+  startAt DateTime
+  endAt DateTime
+}
+
+model WorkerScheduleException {
+  id Int @id @default(autoincrement())
+  date DateTime
+  startAt DateTime
+  endAt DateTime
+}
